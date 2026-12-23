@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岗位研究与简历 · Get Jobs</title>
+<script>
+try {
+  document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+} catch {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --background: #f5f5f7;
+  --surface: #fff;
+  --ink: #1d1d1f;
+  --muted: #636366;
+  --line: #d2d2d7;
+  --input: #c9c9ce;
+  --hover: #e9e9ed;
+  --primary: #1d1d1f;
+  --on-primary: #fff;
+  --error: #b12525;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161617;
+  --surface: #1d1d1f;
+  --ink: #f4f4f5;
+  --muted: #aeaeb2;
+  --line: #3b3b3f;
+  --input: #56565b;
+  --hover: #3b3b3f;
+  --primary: #f4f4f5;
+  --on-primary: #1d1d1f;
+  --error: #f28686;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+main { width: min(1120px, calc(100% - 48px)); margin: 32px auto 64px; }
+.masthead { border-bottom: 1px solid var(--line); margin-bottom: 24px; padding-bottom: 20px; }
+.brand { color: var(--ink); font-weight: 650; }
+.brand span { color: var(--muted); font-weight: 400; }
+.brand a { text-decoration: none; }
+.brand a:hover { text-decoration: underline; }
+h1 { font-size: 26px; line-height: 1.35; letter-spacing: -.025em; margin: 10px 0 0; }
+h2, h3 { font-size: 16px; font-weight: 600; line-height: 1.45; margin: 0 0 12px; text-wrap: balance; }
+p { margin: 6px 0 0; }
+.hint, .status { color: var(--muted); font-size: 13px; }
+.status[data-error] { color: var(--error); }
+.layout { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.stack { display: grid; gap: 12px; }
+.panel { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+label { display: block; margin-bottom: 14px; font-weight: 500; }
+input, textarea, select { display: block; width: 100%; min-height: 36px; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--input); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.mode { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; }
+.mode label { display: inline-flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+.mode input { width: 15px; height: 15px; min-height: 0; margin: 0; accent-color: var(--ink); }
+.filters { margin: 0 0 10px; }
+.filters .years, #query { margin-top: 8px; }
+.compact-choice { display: flex; align-items: center; gap: 8px; }
+.compact-choice input { width: 16px; min-height: 0; margin: 0; accent-color: var(--ink); }
+.company-selection { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 12px; }
+.company-selection button { min-height: 29px; padding: 2px 7px; }
+.jd-preview { display: block; max-width: 100%; max-height: 140px; margin-bottom: 8px; }
+.catalog-source { margin: -6px 0 12px; }
+.role-result { margin: 0 0 16px; }
+.role-result > .toolbar { margin-bottom: 12px; }
+.standalone-case { padding-top: 14px; border-top: 1px solid var(--line); }
+.profile-list { list-style: none; padding: 0; margin: 10px 0; }
+.profile-list > li { padding: 9px 0; border-top: 1px solid var(--line); }
+.profile-list a { color: var(--muted); }
+.profile-list ul { margin: 6px 0 0; padding-inline-start: 20px; }
+textarea { min-height: 124px; resize: vertical; }
+#resume-form textarea { min-height: 164px; }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 36px; padding: 6px 13px; border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: var(--on-primary); font: inherit; font-size: 13px; font-weight: 550; text-decoration: none; cursor: pointer; }
+.button:hover:not(:disabled) { opacity: .85; }
+.button.secondary { border-color: var(--input); background: var(--surface); color: var(--ink); }
+.button.secondary:hover:not(:disabled) { background: var(--hover); opacity: 1; }
+.button:disabled { opacity: .5; cursor: default; }
+a { color: var(--ink); overflow-wrap: anywhere; text-underline-offset: 3px; }
+.toolbar,.result-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.result-heading { justify-content: space-between; margin-bottom: 12px; }
+.result-heading h3 { margin: 0; }
+.status { margin: 4px 0 12px; }
+.status:empty { display: none; }
+.selection { margin: 0 0 12px; }
+.selection .hint { margin-top: 8px; }
+.overview { color: var(--muted); margin: 12px 0; }
+.case { border-top: 1px solid var(--line); padding: 8px 0; }
+.pick { display: flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; cursor: pointer; }
+.pick input { width: 16px; height: 16px; min-height: 0; margin: 0; flex: none; accent-color: var(--ink); }
+.case details { margin-left: 26px; }
+summary { width: fit-content; min-height: 28px; padding: 3px 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+.rich { overflow-wrap: anywhere; }
+.rich h3, .rich h4, .rich ul { margin: 12px 0 6px; }
+.rich h4 { font-size: 14px; }
+.rich ul { padding-inline-start: 22px; }
+.rich li + li { margin-top: 4px; }
+.table-scroll { margin-top: 8px; overflow-x: auto; }
+.rich table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.rich th, .rich td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.rich th { background: var(--background); font-weight: 600; }
+.resume-stage { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.resume-stage > .hint { margin: -4px 0 12px; }
+#company-research, #resume-title { scroll-margin-top: 16px; }
+:focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; }
+@media (max-width: 760px) {
+  main { width: calc(100% - 24px); margin-top: 20px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .panel { padding: 16px; }
+}
+</style>
+<main>
+<header class="masthead">
+<div class="brand"><a href="./resume?area=research">← 返回简历工作台</a> <span>· Get Jobs</span></div>
+<h1>岗位研究与简历</h1>
+<p class="hint">确定目标岗位，调研优秀企业案例，用实际经历生成岗位简历。</p>
+</header>
+<div class="layout">
+<div class="stack">
+<form id="target-form" class="panel">
+<h2>1. 确定目标岗位</h2>
+<fieldset id="target-fields" aria-label="岗位来源">
+<div class="mode">
+  <label><input type="radio" name="mode" value="role" checked>选择岗位</label>
+  <label><input type="radio" name="mode" value="manual">粘贴 JD</label>
+</div>
+<div id="role-fields">
+  <div class="years">
+    <label>岗位目录<select name="catalog" id="catalog"><option value="">正在加载…</option></select></label>
+    <label>岗位类别<select id="job-category"></select></label>
+  </div>
+  <label>岗位名称<select id="job-role"><option value="">请选择岗位</option><option value="__custom__">自定义岗位</option></select></label>
+  <label id="custom-role-field" hidden>自定义岗位名称<input id="custom-role" maxlength="100" placeholder="例如 AI 产品经理"></label>
+  <p id="catalog-source" class="hint catalog-source" hidden><a target="_blank" rel="noreferrer">查看官方岗位目录</a></p>
+  <details class="filters">
+    <summary>招聘地区和经验（可选）</summary>
+    <div class="years">
+      <label>招聘地区<input id="job-market" maxlength="80" placeholder="例如上海或英国"></label>
+      <label>经验类型<select id="job-seniority"><option value="">不限</option><option>实习</option><option>应届</option><option>有经验</option></select></label>
+    </div>
+  </details>
+</div>
+<div id="manual-fields" hidden>
+  <label>岗位 JD（选填）<textarea name="jd" maxlength="12000" placeholder="粘贴岗位职责，或按 Ctrl+V 粘贴截图"></textarea></label>
+  <div id="jd-attachment" hidden>
+    <img id="jd-preview" class="jd-preview" alt="已粘贴的岗位 JD 截图">
+    <button id="remove-jd-image" class="button secondary" type="button">移除截图</button>
+  </div>
+  <p id="jd-image-status" class="hint" role="status"></p>
+</div>
+</fieldset>
+<button type="submit" class="button" id="analyze-role">检索 JD 并提炼能力</button>
+<p class="hint">使用本机 Codex 登录运行。选岗信息会发送给 GPT，用于检索公开 JD。</p>
+</form>
+<section class="panel" aria-labelledby="company-research">
+<h3 id="company-research" tabindex="-1">调研优秀企业案例</h3>
+<p class="hint">选定岗位即可调研。未提供 JD 时，先查大型企业官方岗位，提炼共通能力。</p>
+<form id="query">
+<fieldset id="query-fields">
+<div class="years">
+<label>就读起始年<select name="start" required></select></label>
+<label>就读起始月<select name="startMonth" required></select></label>
+<label>就读结束年<select name="end" required></select></label>
+<label>就读结束月<select name="endMonth" required></select></label>
+</div>
+<label>目标国家／地区<select name="country" required></select></label>
+<label>目标城市<select name="city" required disabled></select></label>
+<label id="custom-city-label" hidden>其他城市<input name="customCity" maxlength="80" disabled></label>
+<label class="compact-choice"><input type="checkbox" name="fortuneOnly" value="true">仅世界 500 强</label>
+<details class="filters" open>
+<summary>企业与行业筛选（选填）</summary>
+<label>企业规模<select name="companySize">
+  <option value="any">不限规模</option><option value="large">5,000 人及以上</option>
+  <option value="medium">250–4,999 人</option><option value="small">1–249 人</option>
+  <option value="unknown">规模待核实</option>
+</select></label>
+<div class="years">
+  <label>行业大类<select name="industry"></select></label>
+  <label>细分行业<select name="subindustry" disabled></select></label>
+</div>
+<label id="segment-filter" hidden>产业链环节<select name="segment" disabled></select></label>
+<label>目标企业<select name="company"></select></label>
+<label id="custom-company-label" hidden>企业名称<input name="customCompany" maxlength="120" disabled></label>
+<button type="button" class="button secondary" id="add-company">添加企业</button>
+<p id="company-count" class="hint" role="status">已选 0／10 家</p>
+<div class="company-selection" id="selected-companies"></div>
+<p class="hint">世界 500 强预设用于快速选择，调研会按项目年份核对榜单。</p>
+</details>
+</fieldset>
+<button type="submit" class="button">开始调研</button>
+</form>
+</section>
+</div>
+<section class="panel" aria-labelledby="results">
+<h2 id="results">2. 查看岗位能力和参考案例</h2>
+<p id="role-status" class="status" role="status">选择岗位后，可查看招聘样本和共通能力。</p>
+<div id="role-result" class="role-result"></div>
+<div id="case-results" class="standalone-case" hidden>
+<h3>企业案例</h3>
+<p id="status" class="status" role="status">提交研究条件后，结果将显示在这里。</p>
+<div id="selection" class="selection" hidden>
+  <div class="toolbar">
+    <a id="continue-to-resume" class="button" href="#resume-title">参考案例写自己的经历</a>
+    <button id="bring-case" class="button secondary" type="button" aria-describedby="handoff">生成署名实习示范</button>
+    <a id="download" class="button secondary" download="项目研究报告.md">下载已选案例</a>
+  </div>
+  <p id="handoff" class="hint" role="status"></p>
+</div>
+<div id="report" class="rich"></div>
+</div>
+</section>
+</div>
+<section class="resume-stage" aria-labelledby="resume-title">
+<h2 id="resume-title" tabindex="-1">3. 填写经历并生成简历</h2>
+<p id="resume-target" class="hint">先选择岗位并分析能力，或粘贴一份 JD。</p>
+<p id="resume-cases" class="hint" aria-live="polite" hidden></p>
+<div class="layout">
+<form id="resume-form" class="panel">
+<label>你的实际经历<textarea name="experience" required maxlength="16000" placeholder="填写至少两个项目。每个项目写清个人动作与交付物，并提供两个不同的百分比指标和统计口径。"></textarea></label>
+<button type="submit" class="button">生成简历</button>
+<p class="hint">每个项目生成 3–4 条，至少两条须有独立、可追溯的百分比。可填写原始分数，例如 11/20。</p>
+<p class="hint">会将岗位能力或 JD、实际经历和已选参考案例发送给 GPT。</p>
+</form>
+<section class="panel" aria-labelledby="draft-title">
+  <header class="result-heading">
+    <h3 id="draft-title">简历草稿</h3>
+    <div class="toolbar">
+      <button id="resume-pdf" type="button" class="button" hidden>下载 PDF</button>
+      <a id="resume-download" class="button secondary" download="简历草稿.md" hidden>下载 Markdown</a>
+    </div>
+  </header>
+  <p id="resume-status" class="status" role="status"></p>
+  <p id="resume-empty" class="hint">填写实际经历后，点击「生成简历」。</p>
+  <div id="resume-output" class="rich"></div>
+</section>
+</div>
+</section>
+</main>
+<script src="./experience-research-catalog.js"></script>
+<script>
+const target = document.querySelector('#target-form');
+const form = document.querySelector('#query');
+const button = form.querySelector('button[type="submit"]');
+const status = document.querySelector('#status');
+const report = document.querySelector('#report');
+const caseResults = document.querySelector('#case-results');
+const roleStatus = document.querySelector('#role-status');
+const roleResult = document.querySelector('#role-result');
+const analyzeRole = document.querySelector('#analyze-role');
+const catalogSelect = document.querySelector('#catalog');
+const categorySelect = document.querySelector('#job-category');
+const jobSelect = document.querySelector('#job-role');
+const customRole = document.querySelector('#custom-role');
+const marketInput = document.querySelector('#job-market');
+const senioritySelect = document.querySelector('#job-seniority');
+const catalogSource = document.querySelector('#catalog-source');
+let catalogs = [];
+let roleProfile = null;
+let busy = false;
+let selectedCases = '';
+let researchContext = '';
+let jdImage = '';
+const researchKey = 'getjobs-active-company-research';
+const resumeTarget = document.querySelector('#resume-target');
+const resumeCases = document.querySelector('#resume-cases');
+const continueLink = document.querySelector('#continue-to-resume');
+continueLink.addEventListener('click', () => document.querySelector('#resume-title').focus());
+const download = document.querySelector('#download');
+const selection = document.querySelector('#selection');
+const bringCase = document.querySelector('#bring-case');
+const handoff = document.querySelector('#handoff');
+function isManual() { return target.elements.mode.value === 'manual'; }
+
+function roleName() { return jobSelect.value === '__custom__' ? customRole.value.trim() : jobSelect.value; }
+
+function targetContext() {
+  if (isManual() && target.elements.jd.value.trim()) return target.elements.jd.value.trim();
+  if (researchContext) return researchContext;
+  if (!roleProfile?.jobs.length) return '';
+  const listingSummary = roleProfile.abilities.length
+    ? ['样本共通能力：', ...roleProfile.abilities.map(ability => '- ' + ability.name + '：' + ability.description)]
+    : ['样本有限，下列为可读职位要求：', ...roleProfile.jobs.flatMap(job => job.requirements).slice(0, 12)];
+  return ['目标岗位：' + roleProfile.role, '招聘地区：' + (marketInput.value.trim() || '不限'),
+    '经验类型：' + (senioritySelect.value || '不限'), ...listingSummary].join('\n');
+}
+
+function targetRequired() {
+  return isManual() ? '请粘贴 JD 文字，或粘贴截图并完成企业调研。' : '请选择岗位并完成 JD 检索或企业调研。';
+}
+
+function setBusy(value) {
+  busy = value;
+  document.querySelector('#target-fields').disabled = value;
+  document.querySelector('#query-fields').disabled = value;
+  analyzeRole.disabled = value;
+  button.disabled = value;
+  resumeSubmit.disabled = value;
+  resumePdf.disabled = value;
+}
+
+function updateTargetCaption() {
+  const context = targetContext();
+  resumeTarget.textContent = !context
+    ? '先选择岗位并分析能力，或粘贴一份 JD。'
+    : researchContext ? '已带入企业调研核对的岗位能力。'
+    : isManual() ? '已使用你粘贴的岗位 JD。' : '目标岗位：' + roleProfile.role + ' · 已带入招聘样本归纳结果';
+}
+
+function clearCases() {
+  selectedCases = '';
+  researchContext = '';
+  report.replaceChildren();
+  selection.hidden = true;
+  caseResults.hidden = true;
+  resumeCases.textContent = '';
+  resumeCases.hidden = true;
+  if (download.href.startsWith('blob:')) URL.revokeObjectURL(download.href);
+  download.removeAttribute('href');
+}
+
+function resetTarget() {
+  const manual = isManual();
+  roleProfile = null;
+  roleResult.replaceChildren();
+  roleStatus.removeAttribute('data-error');
+  roleStatus.textContent = manual ? '粘贴 JD 后可开始企业调研。' : '选择岗位后，可查看招聘样本和共通能力。';
+  document.querySelector('#manual-fields').hidden = !manual;
+  document.querySelector('#role-fields').hidden = manual;
+  document.querySelector('#custom-role-field').hidden = jobSelect.value !== '__custom__';
+  analyzeRole.hidden = manual;
+  clearCases();
+  updateTargetCaption();
+}
+
+function refreshRoles() {
+  const roles = catalogs[Number(catalogSelect.value)]?.groups[Number(categorySelect.value) - 1]?.roles || [];
+  jobSelect.replaceChildren(new Option('请选择岗位', ''),
+    ...roles.map(name => new Option(name, name)), new Option('自定义岗位', '__custom__'));
+  resetTarget();
+}
+
+function refreshCategories() {
+  const catalog = catalogs[Number(catalogSelect.value)];
+  categorySelect.replaceChildren(new Option('请选择类别', ''),
+    ...(catalog?.groups || []).map((group, index) => new Option(group.name, String(index + 1))));
+  catalogSource.hidden = !catalog;
+  if (catalog) catalogSource.querySelector('a').href = catalog.url;
+  refreshRoles();
+}
+
+async function loadCatalogs() {
+  try {
+    const response = await fetch('./experience-roles.json');
+    if (!response.ok) throw new Error();
+    catalogs = (await response.json()).catalogs;
+    catalogSelect.replaceChildren(...catalogs.map((catalog, index) => new Option(catalog.name, String(index))));
+  } catch {
+    catalogSelect.replaceChildren(new Option('目录未能加载', ''));
+  }
+  refreshCategories();
+}
+
+function renderRoleProfile(profile) {
+  roleStatus.textContent = profile.jobs.length
+    ? profile.role + ' · ' + profile.jobs.length + ' 条公开 JD · ' + profile.platforms.join(' / ')
+    : '未读到可用的职位正文。可调整筛选后重试，或切换为粘贴 JD。';
+  if (profile.jobs.length) {
+    const actions = document.createElement('div');
+    actions.className = 'toolbar';
+    const research = document.createElement('a');
+    research.className = 'button';
+    research.href = '#company-research';
+    research.textContent = '调研优秀企业案例';
+    research.addEventListener('click', () => document.querySelector('#company-research').focus());
+    const next = document.createElement('a');
+    next.className = 'button secondary';
+    next.href = '#resume-title';
+    next.textContent = '直接填写经历';
+    next.addEventListener('click', () => document.querySelector('#resume-title').focus());
+    actions.append(research, next);
+    roleResult.append(actions);
+  }
+  if (profile.platforms.length === 1) {
+    const singlePlatform = document.createElement('p');
+    singlePlatform.className = 'hint';
+    singlePlatform.textContent = '本次仅取得一个平台的公开 JD，以下结果只反映这些样本。';
+    roleResult.append(singlePlatform);
+  }
+  if (profile.jobs.length && !profile.abilities.length) {
+    const limited = document.createElement('p');
+    limited.className = 'hint';
+    limited.textContent = '样本暂不足以归纳共通能力。生成时只参考可读样本中列出的职责。';
+    roleResult.append(limited);
+  } else if (profile.abilities.length) {
+    const heading = document.createElement('h3');
+    heading.textContent = '共通能力';
+    const list = document.createElement('ul');
+    list.className = 'profile-list';
+    for (const ability of profile.abilities) {
+      const item = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = ability.name;
+      const description = document.createElement('p');
+      description.textContent = ability.description;
+      const evidence = document.createElement('p');
+      evidence.className = 'hint';
+      evidence.append(ability.employers + ' 家雇主 · ');
+      for (const [index, id] of ability.sources.entries()) {
+        const job = profile.jobs.find(item => item.id === id);
+        if (index) evidence.append('、');
+        evidence.append(sourceLink(job, job.company));
+      }
+      item.append(name, description, evidence);
+      list.append(item);
+    }
+    roleResult.append(heading, list);
+  }
+  if (profile.jobs.length) {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '查看岗位样本与原始来源';
+    const list = document.createElement('ol');
+    list.className = 'profile-list';
+    for (const job of profile.jobs) {
+      const item = document.createElement('li');
+      item.append(sourceLink(job, job.title + '｜' + job.company + '｜' + job.platform));
+      const requirements = document.createElement('ul');
+      for (const requirement of job.requirements) {
+        const detail = document.createElement('li');
+        detail.textContent = requirement;
+        requirements.append(detail);
+      }
+      item.append(requirements);
+      list.append(item);
+    }
+    details.append(summary, list);
+    roleResult.append(details);
+  }
+  if (profile.notes) {
+    const note = document.createElement('p');
+    note.className = 'hint';
+    note.textContent = profile.notes;
+    roleResult.append(note);
+  }
+}
+
+function sourceLink(job, title) {
+  const link = document.createElement('a');
+  link.textContent = title;
+  link.href = job.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+bringCase.addEventListener('click', () => {
+  const markdown = '# 已选项目案例\n\n' + selectedCases;
+  if (markdown.length > 150000) {
+    handoff.textContent = '案例超过 150,000 字，请缩短后再带入。';
+    return;
+  }
+  try {
+    sessionStorage.setItem('getjobs-research-handoff', JSON.stringify({
+      markdown,
+      jobDescription: targetContext(),
+    }));
+    location.assign('./resume?area=research&handoff=1');
+  } catch {
+    handoff.textContent = '未能带入案例。可下载已选案例后在简历工作台导入。';
+  }
+});
+
+async function submitRequest(operation, data, timeout) {
+  const response = await fetch('./api/resumes/experience/' + operation, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(timeout),
+  });
+  if (response.ok) return response.text();
+  const error = await response.json().catch(() => null);
+  throw new Error(error?.message || '处理失败，请重试。');
+}
+
+function renderInline(content, row) {
+  let position = 0;
+  for (const match of content.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\*\*([^*]+)\*\*/g)) {
+    row.append(content.slice(position, match.index));
+    const element = document.createElement(match[3] ? 'strong' : 'a');
+    element.textContent = match[3] || match[1];
+    if (!match[3]) {
+      element.href = match[2];
+      element.target = '_blank';
+      element.rel = 'noopener noreferrer';
+    }
+    row.append(element);
+    position = match.index + match[0].length;
+  }
+  row.append(content.slice(position));
+}
+
+function tableCells(line) {
+  return line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(cell => cell.trim().replace(/\\\|/g, '|'));
+}
+
+function renderTable(lines, index, target) {
+  const header = tableCells(lines[index]);
+  const separator = tableCells(lines[index + 1] || '');
+  if (header.length < 2 || header.length !== separator.length || !separator.every(cell => /^:?-{3,}:?$/.test(cell))) return index;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'table-scroll';
+  const table = document.createElement('table');
+  wrapper.append(table);
+  target.append(wrapper);
+  const top = table.createTHead().insertRow();
+  for (const value of header) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    renderInline(value, cell);
+    top.append(cell);
+  }
+  const body = table.createTBody();
+  let next = index + 2;
+  while (lines[next]?.includes('|')) {
+    const values = tableCells(lines[next]);
+    if (values.length !== header.length) break;
+    const row = body.insertRow();
+    for (const value of values) renderInline(value, row.insertCell());
+    next++;
+  }
+  return next - 1;
+}
+
+function renderMarkdown(markdown, target) {
+  let list = null;
+  const lines = markdown.split('\n');
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    if (!line.trim() || /^\s*```/.test(line)) {
+      list = null;
+      continue;
+    }
+    if (line.includes('|')) {
+      const end = renderTable(lines, index, target);
+      if (end !== index) {
+        list = null;
+        index = end;
+        continue;
+      }
+    }
+    const heading = line.match(/^#{1,6}\s+(.+)/);
+    const bullet = line.match(/^\s*[-*+]\s+(.+)/);
+    const row = document.createElement(bullet ? 'li' : heading ? (heading[0].startsWith('##') ? 'h4' : 'h3') : 'p');
+    const content = bullet ? bullet[1] : heading ? heading[1] : line;
+    renderInline(content, row);
+    if (bullet) {
+      if (!list) {
+        list = document.createElement('ul');
+        target.append(list);
+      }
+      list.append(row);
+    } else {
+      list = null;
+      target.append(row);
+    }
+  }
+}
+
+function showReport(markdown) {
+  const [overview, ...cases] = ('\n' + markdown).split(/(?=^### 案例：)/m);
+  const capabilities = overview.match(/^- 必核能力 C[1-9][0-9]*[：:][^\n]+/gm);
+  if (capabilities?.length) {
+    researchContext = ['目标岗位：' + (isManual() ? '见 JD' : roleName() || '见调研'), ...capabilities].join('\n');
+    updateTargetCaption();
+  }
+  if (overview.trim()) {
+    const overviewBlock = document.createElement('div');
+    overviewBlock.className = 'overview';
+    renderMarkdown(overview, overviewBlock);
+    report.append(overviewBlock);
+  }
+  if (!cases.length) {
+    status.textContent = '研究已完成。当前报告没有可勾选的案例。';
+    return;
+  }
+
+  const choices = [];
+  function updateSelection() {
+    const selected = choices.filter(choice => choice.checkbox.checked);
+    selectedCases = selected.map(choice => choice.source.trim()).join('\n\n');
+    selection.hidden = selected.length === 0;
+    bringCase.disabled = selected.length !== 1 || !selected[0].signed;
+    handoff.textContent = selected.length !== 1
+      ? '生成署名实习示范时，请只勾选一个案例。'
+      : selected[0].simulated ? '所选案例含模拟测算，可用于岗位练习和写法参考。'
+      : selected[0].signed ? '署名实习示范保留原贡献者、项目、工作和来源。'
+      : '所选案例缺少可核对的个人实习贡献，可用于写法参考。';
+    resumeCases.hidden = selected.length === 0;
+    resumeCases.textContent = selected.length ? '写法参考：' + selected.map(choice => choice.title).join('、') : '';
+    status.textContent = `找到 ${cases.length} 个案例 · 已选 ${selected.length} 个写法参考`;
+    if (download.href.startsWith('blob:')) URL.revokeObjectURL(download.href);
+    download.removeAttribute('href');
+    if (selected.length) {
+      const body = ['# 已选项目案例', ...selected.map(choice => choice.source.trim())].join('\n\n');
+      download.href = URL.createObjectURL(new Blob([body], {type: 'text/markdown;charset=utf-8'}));
+    }
+  }
+
+  for (const source of cases) {
+    const [heading, ...lines] = source.split('\n');
+    const title = heading.slice('### 案例：'.length).trim();
+    const simulated = /^- 核验 C[1-9][0-9]*[：:].* ｜ 模拟测算[：:]/m.test(source);
+    const item = document.createElement('div');
+    item.className = 'case';
+    const label = document.createElement('label');
+    label.className = 'pick';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.addEventListener('change', updateSelection);
+    label.append(checkbox, title);
+    if (simulated) {
+      const note = document.createElement('span');
+      note.className = 'hint';
+      note.textContent = '含模拟测算';
+      label.append(note);
+    }
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '核验证据与原始来源';
+    summary.setAttribute('aria-label', title + '的核验证据与原始来源');
+    details.append(summary);
+    renderMarkdown(lines.join('\n'), details);
+    item.append(label, details);
+    report.append(item);
+    choices.push({checkbox, source, title, simulated, signed: !simulated && /^- 署名状态[：:]可署名\s*$/m.test(source)});
+  }
+  updateSelection();
+}
+
+catalogSelect.addEventListener('change', refreshCategories);
+categorySelect.addEventListener('change', refreshRoles);
+jobSelect.addEventListener('change', resetTarget);
+for (const field of [customRole, marketInput, target.elements.jd]) field.addEventListener('input', resetTarget);
+senioritySelect.addEventListener('change', resetTarget);
+for (const choice of target.elements.mode) choice.addEventListener('change', resetTarget);
+
+target.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy || isManual()) return;
+  const role = roleName();
+  if (!role) {
+    roleStatus.textContent = '请选择岗位名称，或填写自定义岗位。';
+    roleStatus.setAttribute('data-error', '');
+    return;
+  }
+  const data = {role, market: marketInput.value.trim(), seniority: senioritySelect.value};
+  resetTarget();
+  setBusy(true);
+  analyzeRole.textContent = '正在检索 JD…';
+  roleStatus.textContent = '正在跨平台检索职位详情并比较要求，请保持页面打开。';
+  try {
+    roleProfile = JSON.parse(await submitRequest('role-profile', data, 620000));
+    renderRoleProfile(roleProfile);
+    updateTargetCaption();
+  } catch (error) {
+    roleStatus.textContent = error.name === 'TimeoutError' ? '检索超时，请重试。' : (error.message || '岗位分析失败，请重试。');
+    roleStatus.setAttribute('data-error', '');
+  } finally {
+    setBusy(false);
+    analyzeRole.textContent = '检索 JD 并提炼能力';
+  }
+});
+
+function setOptions(select, label, values, allowOther = false) {
+  select.replaceChildren(new Option(label, ''), ...values.map(value => new Option(value, value)));
+  if (allowOther) select.add(new Option(allowOther, '__other__'));
+}
+
+const criteria = form.elements;
+const years = Array.from({length: new Date().getFullYear() - 1989}, (_, index) => String(new Date().getFullYear() - index));
+const months = Array.from({length: 12}, (_, index) => String(index + 1).padStart(2, '0'));
+for (const field of [criteria.start, criteria.end]) setOptions(field, '请选择年份', years);
+for (const field of [criteria.startMonth, criteria.endMonth]) setOptions(field, '请选择月份', months);
+setOptions(criteria.country, '请选择国家／地区', Object.keys(cityOptions));
+setOptions(criteria.city, '请先选择国家／地区', []);
+setOptions(criteria.industry, '不限行业', Object.keys(industryGroups));
+setOptions(criteria.subindustry, '不限细分行业', []);
+const selectedCompanies = new Set();
+const addCompany = document.querySelector('#add-company');
+const companyList = document.querySelector('#selected-companies');
+const companyCount = document.querySelector('#company-count');
+
+function toggleCustom(select, input, label) {
+  const custom = select.value === '__other__';
+  document.querySelector(label).hidden = !custom;
+  input.disabled = !custom;
+  input.required = custom;
+}
+
+criteria.country.addEventListener('change', () => {
+  setOptions(criteria.city, '请选择城市', cityOptions[criteria.country.value] || [], criteria.country.value && '其他城市');
+  criteria.city.disabled = !criteria.country.value;
+  toggleCustom(criteria.city, criteria.customCity, '#custom-city-label');
+});
+criteria.city.addEventListener('change', () => toggleCustom(criteria.city, criteria.customCity, '#custom-city-label'));
+
+function segments() {
+  return industryCatalog[companyGroups[criteria.subindustry.value]] || {};
+}
+
+function updateCompanyOptions() {
+  const companies = criteria.segment.value ? segments()[criteria.segment.value] : Object.values(segments()).flat();
+  const options = criteria.fortuneOnly.checked ? fortuneCompanies : [...new Set([...companies, ...fortuneCompanies])];
+  setOptions(criteria.company, '不限企业', options, '其他企业');
+  toggleCustom(criteria.company, criteria.customCompany, '#custom-company-label');
+}
+
+function updateSegments() {
+  const options = Object.keys(segments());
+  setOptions(criteria.segment, '不限产业链环节', options);
+  criteria.segment.disabled = !options.length;
+  document.querySelector('#segment-filter').hidden = !options.length;
+  updateCompanyOptions();
+}
+
+criteria.industry.addEventListener('change', () => {
+  const options = industryGroups[criteria.industry.value] || [];
+  setOptions(criteria.subindustry, '不限细分行业', options);
+  criteria.subindustry.disabled = !options.length;
+  updateSegments();
+});
+criteria.subindustry.addEventListener('change', updateSegments);
+criteria.segment.addEventListener('change', updateCompanyOptions);
+criteria.fortuneOnly.addEventListener('change', updateCompanyOptions);
+criteria.company.addEventListener('change', () => toggleCustom(criteria.company, criteria.customCompany, '#custom-company-label'));
+updateCompanyOptions();
+
+function companyChoice() {
+  return criteria.company.value === '__other__' ? criteria.customCompany.value.trim() : criteria.company.value;
+}
+
+function renderCompanies() {
+  companyCount.textContent = '已选 ' + selectedCompanies.size + '／10 家';
+  addCompany.disabled = selectedCompanies.size >= 10;
+  companyList.replaceChildren();
+  for (const name of selectedCompanies) {
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'button secondary';
+    remove.textContent = name + ' ×';
+    remove.setAttribute('aria-label', '移除 ' + name);
+    remove.addEventListener('click', () => {
+      selectedCompanies.delete(name);
+      renderCompanies();
+    });
+    companyList.append(remove);
+  }
+}
+
+addCompany.addEventListener('click', () => {
+  const company = companyChoice();
+  if (!company) {
+    companyCount.textContent = '请选择或填写企业名称。';
+    return;
+  }
+  selectedCompanies.add(company);
+  criteria.company.value = '';
+  criteria.customCompany.value = '';
+  toggleCustom(criteria.company, criteria.customCompany, '#custom-company-label');
+  renderCompanies();
+});
+
+const jdAttachment = document.querySelector('#jd-attachment');
+const jdPreview = document.querySelector('#jd-preview');
+const jdImageStatus = document.querySelector('#jd-image-status');
+target.elements.jd.addEventListener('paste', event => {
+  const image = [...event.clipboardData.items].find(item => item.kind === 'file' && item.type.startsWith('image/'))?.getAsFile();
+  if (!image) return;
+  event.preventDefault();
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(image.type) || image.size > 5 * 1024 * 1024) {
+    jdImageStatus.textContent = 'JD 截图须为 PNG、JPEG 或 WebP，最大 5 MB。';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    jdImage = reader.result;
+    jdPreview.src = jdImage;
+    jdAttachment.hidden = false;
+    jdImageStatus.textContent = '截图已附加，可直接开始调研。';
+    resetTarget();
+  };
+  reader.onerror = () => { jdImageStatus.textContent = '读取截图失败，请重新粘贴。'; };
+  reader.readAsDataURL(image);
+});
+document.querySelector('#remove-jd-image').addEventListener('click', () => {
+  jdImage = '';
+  jdAttachment.hidden = true;
+  jdPreview.removeAttribute('src');
+  jdImageStatus.textContent = '';
+  resetTarget();
+});
+
+function rememberResearch(id) {
+  try {
+    if (id) sessionStorage.setItem(researchKey, id);
+    else sessionStorage.removeItem(researchKey);
+  } catch {}
+}
+
+async function pollResearch(id) {
+  const deadline = Date.now() + 640000;
+  while (Date.now() < deadline) {
+    let response;
+    try {
+      response = await fetch('./api/resumes/experience/research/jobs/' + encodeURIComponent(id),
+        {cache: 'no-store', signal: AbortSignal.timeout(10000)});
+    } catch {}
+    if (!response || response.status === 502 || response.status === 503) {
+      status.textContent = '连接暂时中断，正在重新连接…';
+    } else if (!response.ok) {
+      const failure = await response.json().catch(() => null);
+      throw new Error(failure?.message || '无法取回调研任务，请重新提交。');
+    } else {
+      const job = await response.json();
+      if (job.state === 'done') {
+        showReport(job.report);
+        return;
+      }
+      if (job.state === 'failed') throw new Error(job.message || '调研失败，请重试。');
+      status.textContent = '正在后台检索并核对原始来源…';
+    }
+    await new Promise(resolve => setTimeout(resolve, 2500));
+  }
+  throw new Error('获取调研结果超时，请重新提交。');
+}
+
+async function runCompanyResearch(data, existingId = '') {
+  clearCases();
+  updateTargetCaption();
+  caseResults.hidden = false;
+  status.removeAttribute('data-error');
+  setBusy(true);
+  button.textContent = '正在调研…';
+  status.textContent = '正在连接后台调研…';
+  try {
+    const id = existingId || JSON.parse(await submitRequest('research/jobs', data, 15000)).id;
+    rememberResearch(id);
+    await pollResearch(id);
+  } catch (error) {
+    status.textContent = error.name === 'TimeoutError' ? '调研超时，请重试。' : (error.message || '调研失败，请重试。');
+    status.setAttribute('data-error', '');
+  } finally {
+    rememberResearch('');
+    setBusy(false);
+    button.textContent = '开始调研';
+  }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (busy) return;
+  const data = Object.fromEntries(new FormData(form));
+  data.role = isManual() ? '' : roleName();
+  data.jd = isManual() ? target.elements.jd.value.trim() : '';
+  data.jdImage = isManual() ? jdImage : '';
+  data.city = data.city === '__other__' ? criteria.customCity.value.trim() : data.city;
+  data.fortuneOnly = criteria.fortuneOnly.checked;
+  data.companies = [...new Set([...selectedCompanies, companyChoice()].filter(Boolean))];
+  delete data.company;
+  delete data.customCity;
+  delete data.customCompany;
+  const issue = data.start + data.startMonth > data.end + data.endMonth || !data.city
+    ? '请检查起止年月和目标城市。'
+    : data.companies.length > 10 ? '最多选择 10 家企业。'
+    : !data.role && !data.jd && !data.jdImage ? '请在上方选择目标岗位，或粘贴 JD 文字或截图。' : '';
+  if (issue) {
+    caseResults.hidden = false;
+    status.textContent = issue;
+    status.setAttribute('data-error', '');
+    return;
+  }
+  void runCompanyResearch(data);
+});
+const resumeForm = document.querySelector('#resume-form');
+const resumeSubmit = resumeForm.querySelector('button');
+const resumeStatus = document.querySelector('#resume-status');
+const resumeOutput = document.querySelector('#resume-output');
+const resumeDownload = document.querySelector('#resume-download');
+const resumePdf = document.querySelector('#resume-pdf');
+let latestDraft = null;
+
+resumePdf.addEventListener('click', async () => {
+  if (!latestDraft || busy) return;
+  setBusy(true);
+  resumeStatus.removeAttribute('data-error');
+  resumeStatus.textContent = '正在排版 PDF…';
+  resumePdf.textContent = '导出中…';
+  try {
+    const response = await fetch('./api/resumes/experience/pdf', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(latestDraft), signal: AbortSignal.timeout(90_000),
+    });
+    if (!response.ok || !response.headers.get('Content-Type')?.startsWith('application/pdf')) {
+      const error = await response.json().catch(() => null);
+      throw new Error(error?.message || 'PDF 导出失败，请重试。');
+    }
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = latestDraft.title.replace(/[\\/:*?"<>|]/g, '_') + '.pdf';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    resumeStatus.textContent = 'PDF 已生成。';
+  } catch (error) {
+    resumeStatus.textContent = error.name === 'TimeoutError' ? 'PDF 导出超时，请重试。' : (error.message || 'PDF 导出失败，请重试。');
+    resumeStatus.setAttribute('data-error', '');
+  } finally {
+    setBusy(false);
+    resumePdf.textContent = '下载 PDF';
+  }
+});
+
+resumeForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  resumeStatus.removeAttribute('data-error');
+  const jd = targetContext();
+  if (!jd) {
+    resumeStatus.textContent = targetRequired();
+    resumeStatus.setAttribute('data-error', '');
+    if (isManual()) target.elements.jd.focus();
+    else jobSelect.focus();
+    return;
+  }
+  setBusy(true);
+  resumeSubmit.textContent = '正在生成…';
+  resumeStatus.textContent = '正在生成简历…';
+  try {
+    const result = await submitRequest('draft', {jd, experience: resumeForm.elements.experience.value, cases: selectedCases}, 200000);
+    resumeOutput.replaceChildren();
+    renderMarkdown(result.replace(/^#\s+简历草稿\s*\n/, ''), resumeOutput);
+    const role = !isManual() && (roleProfile?.role || roleName());
+    document.querySelector('#draft-title').textContent = role ? '简历草稿 · ' + role : '简历草稿';
+    latestDraft = {title: role ? role + ' 简历草稿' : '岗位简历草稿', markdown: result, experience: resumeForm.elements.experience.value};
+    resumePdf.hidden = false;
+    document.querySelector('#resume-empty').hidden = true;
+    if (!resumeDownload.hidden) URL.revokeObjectURL(resumeDownload.href);
+    resumeDownload.href = URL.createObjectURL(new Blob([result], {type: 'text/markdown;charset=utf-8'}));
+    resumeDownload.hidden = false;
+    resumeStatus.textContent = '简历草稿已生成。';
+  } catch (error) {
+    resumeStatus.textContent = error.name === 'TimeoutError' ? '生成超时，请重试。' : (error.message || '生成失败，请重试。');
+    resumeStatus.setAttribute('data-error', '');
+  } finally {
+    setBusy(false);
+    resumeSubmit.textContent = '生成简历';
+  }
+});
+void loadCatalogs().then(() => {
+  let id;
+  try { id = sessionStorage.getItem(researchKey); } catch {}
+  if (id) void runCompanyResearch(null, id);
+});
+</script>

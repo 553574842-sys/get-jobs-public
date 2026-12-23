@@ -1,0 +1,18 @@
+Get Jobs PDF editor
+
+Runtime: @embedpdf/pdfium 2.15.1 (MIT wrapper and PDFium third-party licenses).
+Source: https://github.com/embedpdf/embed-pdf-viewer
+The exact npm runtime and bundled notices are pinned by front/pnpm-lock.yaml.
+See LICENSE-embedpdf.txt and LICENSE-pdfium.txt in this directory.
+
+Chinese fallback: Noto Sans SC, SIL Open Font License 1.1.
+Source: https://github.com/google/fonts/tree/main/ofl/notosanssc
+Original variable font SHA-256:
+a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da
+Derived regular-weight subset is named GetJobs Sans SC and includes GB2312
+characters, Latin characters and common punctuation. Rebuild with
+front/scripts/prepare-pdf-font.py. See OFL-NotoSansSC.txt.
+
+Stirling-PDF was evaluated as a reference for object editing. Its application,
+proprietary engine, account system and subscription code are not bundled.
+The Get Jobs interface and page-object operations are implemented locally.

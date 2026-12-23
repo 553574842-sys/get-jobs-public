@@ -1,0 +1,131 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+config.yaml
+.git-rewrite
+### IntelliJ IDEA ###
+*.iws
+*.iml
+*.ipr
+.idea
+*.sh
+CLAUDE.md
+.claude
+nul
+dist.zip
+db/
+# Playwright
+.playwright/
+ms-playwright/
+playwright-*
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+### VS Code ###
+.vscode/
+data.json
+src/main/java/boss/data.json
+merge_prs.log
+### Mac OS ###
+.DS_Store
+cookie.json
+# 各平台登录 Cookie（cookies/<platform>.json，含登录态，绝对不能提交）
+cookies/
+.env
+chromedriver
+*.jpg
+!docs/public/images/aliPay.jpg
+!docs/public/images/wechatpay.jpg
+# 运行时上传的个人图片简历，绝不能提交
+/data/boss/resume/
+# 兼容旧版手动放置的图片简历，防止误提交个人文件
+/src/main/resources/resume*
+!/src/main/resources/resume-ocr.ps1
+
+# Database files
+db/
+*.db
+
+# Frontend build output
+dist/
+/front/out-*/
+
+# Gradle cache
+.gradle/
+# 持久化浏览器用户数据（含登录态，绝对不能提交）
+browser-data/
+
+# VitePress Documentation
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Desktop dependencies, distributables and local data-directory preference
+/desktop/node_modules/
+/desktop/__pycache__/
+/desktop/release/
+/companies-house-export/output_uk/company_index.sqlite3
+/companies-house-export/output_uk/company_index.sqlite3.*.tmp
+# Companies House generated company datasets (large; keep scripts and small mappings)
+/companies-house-export/output_uk/uk_*.csv
+/companies-house-export/output_uk/cities/
+/companies-house-export/output_uk/matches/
+/companies-house-export/output_uk/company_index.sqlite3*
+/GetJobs.local.json
+# LinkedIn profile, resume and local applicant data
+/data/linkedin/
+
+# Local workspace state and personal recruiting data
+/.getjobs-web-instance.json
+/data/
+/resume-data/
+/outputs/
+*.log
+*.sqlite3
+*.sqlite3-*
+*.db-*
+**/__pycache__/
+*.pyc
+/research/运行日志/
+/desktop/research/运行日志/
+/research/研究报告-*
+/front/out-*/
+*.zip
+
+
+# Never publish user workspaces, browser sessions or generated artifacts.
+/data/
+/outputs/
+/resume-data/
+/browser-data/
+/.getjobs*
+/local/
+.env.*
+*.pdf
+*.docx
+*.sqlite
+*.sqlite3
+*.har
+*.pem
+*.key
+*.pfx
+**/node_modules/
+/front/out/
+/src/test/fixtures/
+/desktop/research/capability/cache/

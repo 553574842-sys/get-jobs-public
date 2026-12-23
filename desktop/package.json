@@ -1,0 +1,17 @@
+{
+  "name": "getjobs-desktop",
+  "productName": "Get Jobs",
+  "version": "2.0.1",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test runtime.test.cjs sign-mac.test.mjs web-control.test.cjs workspace.test.cjs",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/osx-sign": "2.7.1",
+    "electron": "44.9.0",
+    "resedit": "3.1.0"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1d1d1f"/><svg x="48" y="48" width="416" height="416" viewBox="250 245 754 754" fill="#fff">
+  <g id="opportunity-door">
+    <path id="door-frame" d="M362 389C362 374 367 363 380 352L435 307C446 297 456 291 472 297L816 394C821 395 824 398 824 402L546 487C541 489 539 492 539 499V865L395 928C377 936 362 928 362 911Z"/>
+    <path id="open-door" d="M695 492L868 420C880 414 892 419 892 434V931C892 946 883 952 870 945L694 859C684 854 680 849 680 839V513C680 503 684 497 695 492Z"/>
+  </g>
+</svg></svg>

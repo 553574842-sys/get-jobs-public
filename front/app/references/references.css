@@ -1,0 +1,279 @@
+.reference-page [hidden] { display: none !important; }
+.reference-page .reference-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.reference-page .web-panel { min-width: 0; }
+.reference-page .web-panel h2 { margin-bottom: 14px; }
+.reference-page .years {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10px;
+}
+.reference-page .web-field { min-width: 0; }
+.reference-page .web-field :is(input, select, textarea) { width: 100%; }
+.reference-page .role-picker { min-width: 0; }
+.reference-page .role-picker legend { margin-bottom: 10px; font-size: 12px; font-weight: 600; }
+.reference-page .required-mark { color: hsl(var(--destructive)); }
+.reference-page .role-picks { display: flex; gap: 6px; flex-wrap: wrap; margin: -5px 0 14px; }
+.reference-page .role-picks button[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+}
+.reference-page .company-filter {
+  padding: 10px 0;
+  margin-bottom: 14px;
+  border-block: 1px solid hsl(var(--border));
+}
+.reference-page summary { cursor: pointer; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.reference-page .company-filter[open] > summary { margin-bottom: 12px; }
+.reference-page .reference-checkbox { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 12px; }
+.reference-page textarea { min-height: 110px; }
+.reference-page #jd-preview { max-width: 100%; max-height: 180px; margin-bottom: 8px; object-fit: contain; }
+.reference-page :is(.status, .hint) { margin-block: 5px; }
+.reference-page :is(.status, .hint):empty { display: none; }
+.reference-page .status[data-error] { color: hsl(var(--destructive)); }
+.reference-page .results-stack { display: grid; gap: 16px; min-width: 0; }
+.reference-page .results-stack > .web-panel { margin-top: 0; }
+.reference-page .selection-bar,
+.reference-page .reference-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.reference-page .selection-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-block: 9px;
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.reference-page .selection-bar .hint { font-weight: 600; font-variant-numeric: tabular-nums; }
+.reference-page .candidate-scroll { max-height: min(33rem, 60dvh); overflow: auto; scrollbar-gutter: stable; }
+.reference-page .candidate-scroll:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.reference-page .company-card { padding: 11px 8px; }
+.reference-page .company-card + .company-card { border-top: 1px solid hsl(var(--border)); }
+.reference-page .company-card:hover,
+.reference-page .company-card[data-selected="true"] { background: hsl(var(--muted)); }
+.reference-page .company-card[data-selected="true"] { box-shadow: inset 2px 0 hsl(var(--primary)); }
+.reference-page .company-picker { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; }
+.reference-page .company-picker input { margin-top: 3px; flex: none; }
+.reference-page .company-head { display: flex; gap: 6px 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.reference-page .company-head .name { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.reference-page .company-card .meta { margin: 4px 0 0 22px; overflow-wrap: anywhere; }
+.reference-page .company-name-status,
+.reference-page .company-card .company-metadata { font-size: 12px; color: hsl(var(--muted-foreground)); }
+.reference-page .company-card .company-business { color: hsl(var(--foreground)); }
+.reference-page .company-business strong { font-weight: 600; }
+.reference-page .company-tag { font-weight: 600; line-height: 1.4; }
+.reference-page .company-tag--match { background: #e6effb; color: #174c83; margin-inline-end: 6px; }
+.reference-page .company-tag--scale { background: #eae6f7; color: #4c3475; }
+.reference-page .company-tag--fortune { background: #f8ecd0; color: #674606; }
+.reference-page .company-tag--recognition { background: #dff3eb; color: #165c48; }
+.reference-page .company-tag--startup { background: #e2f0f4; color: #205867; }
+.reference-page .company-tag--pending { background: #f1f2f4; color: #4b5160; }
+.dark .reference-page .company-tag--match { background: #18304a; color: #bdd9ff; }
+.dark .reference-page .company-tag--scale { background: #352747; color: #e7d6ff; }
+.dark .reference-page .company-tag--fortune { background: #48351c; color: #f8dfa4; }
+.dark .reference-page .company-tag--recognition { background: #18392f; color: #bcebd9; }
+.dark .reference-page .company-tag--startup { background: #193641; color: #bbe4ee; }
+.dark .reference-page .company-tag--pending { background: #32343a; color: #dadde5; }
+.reference-page .company-card .company-match { color: hsl(var(--foreground)); }
+.reference-page :is(.company-match-duty, .company-match-note) { display: block; }
+.reference-page .company-match-duty strong { font-weight: 600; }
+.reference-page .company-match-note { color: hsl(var(--muted-foreground)); }
+.reference-page .company-match-score { margin-inline-start: 8px; color: hsl(var(--muted-foreground)); white-space: nowrap; }
+.reference-page .company-card .meta a { margin-inline-start: 8px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.reference-page .company-metadata a:first-child { margin-inline-start: 0; }
+.reference-page .reference-card { padding-top: 14px; margin-top: 14px; border-top: 1px solid hsl(var(--border)); min-width: 0; }
+.reference-page .reference-card h3 { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.reference-page .reference-meta { margin: 5px 0 8px; overflow-wrap: anywhere; }
+.reference-page .reference-card .retry-reference { margin-top: 8px; }
+.reference-page .reference-points { margin: 7px 0 10px; padding-left: 20px; list-style: decimal; }
+.reference-page .reference-points li { margin: 6px 0; line-height: 1.75; }
+.reference-page .reference-sources { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-block: 10px; }
+.reference-page .reference-sources a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.reference-page .reference-actions { margin-top: 10px; }
+.reference-page .reference-progress {
+  display: grid;
+  gap: 9px;
+  margin-block: 12px 16px;
+  padding: 14px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--muted) / .55);
+}
+.reference-page #reference-progress-message { min-height: 1.5em; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.reference-page .reference-progress-meter {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: hsl(var(--border));
+}
+.reference-page .reference-progress-fill {
+  display: block;
+  height: 100%;
+  width: var(--completed, 0%);
+  border-radius: inherit;
+  background: hsl(var(--primary));
+  transition: width .2s ease-out;
+}
+.reference-page .reference-progress-meter[data-indeterminate] .reference-progress-fill {
+  width: 28%;
+  animation: reference-progress-sweep 1.55s ease-in-out infinite;
+}
+.reference-page .reference-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes reference-progress-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(365%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-page .reference-progress-fill { transition: none; }
+  .reference-page .reference-progress-meter[data-indeterminate] .reference-progress-fill { animation: none; }
+}
+
+@media (max-width: 1024px) {
+  .reference-page .reference-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.reference-page .role-select-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  height: auto;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: start;
+}
+.reference-page .role-selected-path { overflow-wrap: anywhere; }
+.reference-page .role-picker .role-picks { margin: 8px 0 14px; }
+.reference-page .role-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(860px, calc(100% - 36px));
+  max-height: min(720px, calc(100dvh - 36px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: 0 16px 48px rgb(0 0 0 / .22);
+}
+.reference-page .role-dialog[open] { display: flex; flex-direction: column; }
+.reference-page .role-dialog::backdrop { background: rgb(0 0 0 / .42); }
+.reference-page .role-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px 8px 24px;
+}
+.reference-page .role-dialog-head h2 { font-size: 17px; font-weight: 650; }
+.reference-page .role-dialog-search { position: relative; margin: 0 24px 14px; }
+.reference-page .role-dialog-search > svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+.reference-page .role-dialog-search input { padding-inline-start: 36px; }
+.reference-page .role-dialog-status { padding: 0 24px 16px; }
+.reference-page .role-browser {
+  display: grid;
+  grid-template-columns: minmax(155px, 190px) minmax(0, 1fr);
+  height: min(465px, 62dvh);
+  min-height: 0;
+  border-block-start: 1px solid hsl(var(--border));
+}
+.reference-page .role-family-nav {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: hsl(var(--muted));
+  border-inline-end: 1px solid hsl(var(--border));
+}
+.reference-page .role-families { display: grid; padding: 8px; gap: 2px; }
+.reference-page .role-families button {
+  text-align: start;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border-inline-start: 2px solid transparent;
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+}
+.reference-page .role-families button:hover { color: hsl(var(--foreground)); }
+.reference-page .role-families button[aria-pressed="true"] {
+  border-inline-start-color: hsl(var(--primary));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-weight: 650;
+}
+.reference-page :is(.role-directions, .role-search-view) {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 24px;
+  min-width: 0;
+}
+.reference-page .role-directions > section + section {
+  border-top: 1px solid hsl(var(--border));
+  margin-top: 15px;
+  padding-top: 14px;
+}
+.reference-page .role-directions h3 { font-size: 13px; font-weight: 650; margin-bottom: 8px; }
+.reference-page .role-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.reference-page .role-option {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+  gap: 4px 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--border));
+  font-size: 12px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.reference-page .role-option:hover { background: hsl(var(--muted)); }
+.reference-page .role-option[aria-current="true"] {
+  border-color: hsl(var(--primary));
+  font-weight: 650;
+}
+.reference-page :is(.role-families button, .role-option):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+.reference-page .role-search-view {
+  height: min(465px, 62dvh);
+  border-top: 1px solid hsl(var(--border));
+}
+.reference-page .role-search-results { display: grid; gap: 5px; margin: 12px 0; }
+.reference-page .role-search-results .role-option { flex-wrap: wrap; }
+.reference-page .role-option small { font-size: 11px; color: hsl(var(--muted-foreground)); }
+.reference-page .role-dialog-footer {
+  display: flex;
+  padding: 10px 24px 12px;
+  border-top: 1px solid hsl(var(--border));
+}
+@media (max-width: 630px) {
+  .reference-page .role-dialog { width: calc(100% - 18px); max-height: calc(100dvh - 18px); }
+  .reference-page .role-dialog-head { padding: 8px 12px 6px 16px; }
+  .reference-page .role-dialog-search { margin-inline: 16px; }
+  .reference-page .role-browser { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .reference-page .role-family-nav { border-inline-end: 0; border-block-end: 1px solid hsl(var(--border)); }
+  .reference-page .role-families { display: flex; }
+  .reference-page .role-families button { flex: none; }
+  .reference-page :is(.role-directions, .role-search-view, .role-dialog-footer) { padding-inline: 16px; }
+}
